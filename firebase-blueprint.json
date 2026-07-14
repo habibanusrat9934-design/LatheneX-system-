@@ -1,0 +1,64 @@
+{
+  "entities": {
+    "ClientInquiry": {
+      "title": "ClientInquiry",
+      "description": "A contact form submission.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "company": { "type": "string" },
+        "projectBrief": { "type": "string" },
+        "budget": { "type": "string" },
+        "interestedProject": { "type": "string" },
+        "date": { "type": "string" },
+        "status": { "type": "string", "enum": ["New", "Reviewing", "Replied", "Archived"] }
+      },
+      "required": ["name", "email", "date", "status"]
+    },
+    "JobApplication": {
+      "title": "JobApplication",
+      "description": "An application for a job opening.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "jobId": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "resumeName": { "type": "string" },
+        "coverLetter": { "type": "string" },
+        "portfolioUrl": { "type": "string" },
+        "appliedDate": { "type": "string" },
+        "status": { "type": "string", "enum": ["Pending", "Reviewing", "Accepted", "Rejected"] }
+      },
+      "required": ["jobId", "name", "email", "resumeName", "coverLetter", "appliedDate", "status"]
+    },
+    "SecurityLog": {
+      "title": "SecurityLog",
+      "description": "Cybersecurity log for the website.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "type": { "type": "string" },
+        "message": { "type": "string" },
+        "timestamp": { "type": "number" }
+      },
+      "required": ["type", "message", "timestamp"]
+    }
+  },
+  "firestore": {
+    "/inquiries/{inquiryId}": {
+      "schema": { "$ref": "#/entities/ClientInquiry" },
+      "description": "Stores all client inquiries."
+    },
+    "/applications/{applicationId}": {
+      "schema": { "$ref": "#/entities/JobApplication" },
+      "description": "Stores all job applications."
+    },
+    "/securityLogs/{logId}": {
+      "schema": { "$ref": "#/entities/SecurityLog" },
+      "description": "Stores cybersecurity logs."
+    }
+  }
+}

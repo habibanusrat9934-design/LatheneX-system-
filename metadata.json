@@ -1,0 +1,6 @@
+{
+  "name": "Lathenex System Agency",
+  "description": "Futuristic high-performance web agency and AI solution delivery suite, designed for premium performance, immersive 3D-like physics interactions, and enterprise scaling.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
